@@ -9,6 +9,7 @@ import pandas as pd
 import psycopg2
 from psycopg2.extras import execute_values
 from cassandra.cluster import Cluster
+from cassandra.policies import WhiteListRoundRobinPolicy
 from dotenv import load_dotenv
 
 from starter.api.dott_api import get_vehicles, GBFSError
@@ -131,7 +132,11 @@ def load_cassandra_medallion(bronze_records: list[dict], df_silver: pd.DataFrame
     port = int(os.getenv("CASSANDRA_PORT", "9042"))
     keyspace = os.getenv("CASSANDRA_KEYSPACE", "urban_mobility")
 
-    cluster = Cluster(hosts, port=port)
+    cluster = Cluster(
+        hosts,
+        port=port,
+        load_balancing_policy=WhiteListRoundRobinPolicy(hosts),
+    )
     session = cluster.connect(keyspace)
     try:
         # 1. Couche Bronze (payloads bruts)

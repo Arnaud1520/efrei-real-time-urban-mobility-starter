@@ -4,6 +4,7 @@ from typing import Any, Optional
 import psycopg2
 from psycopg2.extras import RealDictCursor
 from cassandra.cluster import Cluster
+from cassandra.policies import WhiteListRoundRobinPolicy
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -92,7 +93,11 @@ def fetch_kpi_history(snapshot_date: str, limit: int = 100) -> list[dict[str, An
     port = int(os.getenv("CASSANDRA_PORT", "9042"))
     keyspace = os.getenv("CASSANDRA_KEYSPACE", "urban_mobility")
 
-    cluster = Cluster(hosts, port=port)
+    cluster = Cluster(
+        hosts,
+        port=port,
+        load_balancing_policy=WhiteListRoundRobinPolicy(hosts),
+    )
     session = cluster.connect()
     try:
         query = f"""
