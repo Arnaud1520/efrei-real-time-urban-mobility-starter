@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: urban-mobility
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mobility-config
+  namespace: urban-mobility
+data:
+  POSTGRES_HOST: postgres-service
+  POSTGRES_PORT: "5432"
+  POSTGRES_DB: urban_mobility
+  CASSANDRA_HOSTS: cassandra-service
+  CASSANDRA_PORT: "9042"
+  CASSANDRA_KEYSPACE: urban_mobility
+  BACKEND_API_URL: http://backend-service:8000
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: mobility-secret
+  namespace: urban-mobility
+type: Opaque
+stringData:
+  POSTGRES_USER: mobility
+  POSTGRES_PASSWORD: mobility_pass
