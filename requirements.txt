@@ -11,11 +11,14 @@ charset-normalizer==3.5.3
 click==8.5.1
 colorama==0.4.6
 constantly==23.10.4
+coverage==7.18.0
 Deprecated==3.0.1
 fastapi==0.165.1
 folium==1.0.0
 geomet==1.1.0
 h11==0.16.0
+httpcore==1.0.9
+httpx==0.29.0
 hyperlink==21.0.0
 idna==3.21
 Incremental==24.11.0
@@ -42,6 +45,7 @@ pydantic_core==2.50.5
 pydeck==0.9.3
 Pygments==2.21.0
 pytest==8.4.2
+pytest-cov==7.1.0
 python-dateutil==4.0.0
 python-dotenv==1.2.4
 python-multipart==0.0.34

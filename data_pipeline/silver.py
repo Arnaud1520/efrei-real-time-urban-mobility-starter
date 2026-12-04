@@ -46,10 +46,19 @@ def transform_vehicles_silver(raw_vehicles: list[dict[str, Any]], ingested_at: d
     df["range_km"] = (range_m.clip(lower=0.0) / 1000.0).round(2)
 
     # Statuts et estimation de disponibilité
-    df["is_disabled"] = df.get("is_disabled", False).fillna(False).astype(bool)
-    df["is_reserved"] = df.get("is_reserved", False).fillna(False).astype(bool)
+    for bool_col in ("is_disabled", "is_reserved"):
+        if bool_col not in df.columns:
+            df[bool_col] = False
+        else:
+            df[bool_col] = df[bool_col].fillna(False).astype(bool)
+
     df["is_available"] = (~df["is_disabled"]) & (~df["is_reserved"])
-    df["vehicle_type_id"] = df.get("vehicle_type_id", "unknown").fillna("unknown").astype(str)
+
+    if "vehicle_type_id" not in df.columns:
+        df["vehicle_type_id"] = "unknown"
+    else:
+        df["vehicle_type_id"] = df["vehicle_type_id"].fillna("unknown").astype(str)
+
     df["battery_status"] = df["battery_percent"].apply(classify_battery)
 
     if "last_reported" in df.columns:

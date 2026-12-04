@@ -24,3 +24,5 @@ Thumbs.db
 output/
 snapshots/
 data/lake/
+.coverage
+coverage.xml
