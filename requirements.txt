@@ -66,3 +66,4 @@ websockets==17.4
 wrapt==2.5.2
 xyzservices==2026.9.1
 zope.interface==8.7
+prometheus-fastapi-instrumentator
