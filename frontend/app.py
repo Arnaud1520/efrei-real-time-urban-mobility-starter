@@ -11,11 +11,10 @@ API_URL = os.getenv("BACKEND_API_URL", "http://localhost:8000")
 
 st.set_page_config(
     page_title="Supervision Mobilité Urbaine — Paris",
-    page_icon="🚲",
     layout="wide",
 )
 
-st.title("🚲 Supervision Temps Réel de la Flotte — Paris")
+st.title("Supervision Temps Réel de la Flotte — Paris")
 st.caption("Données Dott GBFS & Météo Open-Meteo • Architecture Médaillon (PostgreSQL & Cassandra)")
 
 
@@ -59,7 +58,7 @@ def load_history() -> list[dict]:
 st.sidebar.header("Filtres opérationnels")
 
 critical_mode = st.sidebar.toggle(
-    "🚨 Alerte maintenance : batterie < 20 %",
+    "Alerte maintenance : batterie < 20 %",
     value=False,
     help="Affiche uniquement les véhicules nécessitant une intervention prioritaire.",
 )
@@ -74,7 +73,7 @@ min_range_km = st.sidebar.slider("Autonomie minimale (km)", 0.0, 50.0, 0.0, step
 available_only = st.sidebar.checkbox("Véhicules disponibles uniquement", value=False)
 vehicle_type = st.sidebar.selectbox("Type de véhicule", ["Tous", "dott_bicycle", "dott_scooter"])
 
-if st.sidebar.button("🔄 Rafraîchir les données"):
+if st.sidebar.button("Rafraîchir les données"):
     st.cache_data.clear()
     st.rerun()
 
@@ -109,10 +108,10 @@ st.divider()
 left_col, right_col = st.columns([3, 2])
 
 with left_col:
-    st.subheader("📍 Localisation des véhicules")
+    st.subheader("Localisation des véhicules")
     df_veh = pd.DataFrame(vehicles)
 
-    m = folium.Map(location=[48.8566, 2.3522], zoom_start=12, tiles="CartoDB positron")
+    m = folium.Map(location=[48.8566, 2.3522], zoom_start=12, tiles="OpenStreetMap")
 
     if not df_veh.empty:
         # Limitation à 800 marqueurs sur la carte pour garder une navigation fluide
@@ -139,7 +138,7 @@ with left_col:
     st_folium(m, width=None, height=460, returned_objects=[])
 
 with right_col:
-    st.subheader("📊 État des batteries (filtré)")
+    st.subheader("État des batteries (filtré)")
     if not df_veh.empty:
         fig_hist = px.histogram(
             df_veh,
@@ -170,7 +169,7 @@ with right_col:
 st.divider()
 
 # --- Bandeau 3 : Évolution historique (Cassandra) ---
-st.subheader("📈 Évolution temporelle de la flotte (Historique Cassandra)")
+st.subheader("Évolution temporelle de la flotte (Historique Cassandra)")
 if history:
     df_hist = pd.DataFrame(history).sort_values("ingested_at")
     hist_c1, hist_c2 = st.columns(2)
